@@ -659,7 +659,7 @@
 
         // Finish button on completion page - SUS can be manually triggered if needed
         document.getElementById("finishBtnCompletion").addEventListener("click", async () => {
-            const prolificCompletionUrl = "https://app.prolific.com/submissions/complete?cc=C1PZ55IM";
+            const prolificCompletionUrl = "https://app.prolific.com/submissions/complete?cc=REPLACE_WITH_APPROVED_CODE";
             // Save SUS responses before redirecting
             try {
                 const response = await fetch("/save_sus", {

@@ -31,7 +31,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
-SESSION_SECRET_KEY = os.getenv("SESSION_SECRET_KEY", "change-me-before-public-release")
+SESSION_SECRET_KEY = os.environ["SESSION_SECRET_KEY"]
 app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET_KEY, max_age=60 * 60 * 12)  # 12h session
 
 # Initialize DB once

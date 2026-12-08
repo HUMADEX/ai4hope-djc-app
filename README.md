@@ -1,61 +1,17 @@
-# Dementia Education Chatbot
+# AI4HOPE Dementia Companion study applications
 
-This repository contains the public GitHub release for the Dementia Companion project, a multilingual retrieval-augmented generation (RAG) system built to support dementia care information for two related but distinct studies.
+The expert study application is under experts/. The family caregiver study application is under patients_caregivers/. The latter directory name is historical. Phase 2 release records are exclusively family caregivers.
 
-The project combines curated web and educational sources, local language-aware retrieval, and study-specific response generation workflows. One study was designed for patients and caregivers, using a local RAG pipeline and frozen index artifacts. The other was designed for experts, using a Perplexity-based workflow for source-backed responses and expert rating.
+This candidate stages two source workflows from local checkout b6326e0c22059f4ec37c51493650b742eaf49a28. It includes a documented corpus reconstruction entry point using explicit approved inputs and a fresh output directory. Original study completion values and internal service endpoint defaults were replaced. The staged caregiver study route uses the author-confirmed historical retrieval depth of five. The separate education endpoint in this code snapshot retains its own settings. The staged source remains a documented reconstruction. Original third-party document and media assets and full retrieval data require separate approval.
 
-This repository is split into two folders so each study can be published, cited, and reproduced independently without mixing their logic or inputs.
+For a new local demonstration, use the relevant application as the working directory. Create local logs/ and static/ directories before starting. Install the packages in requirements.txt into an isolated environment. Set SESSION_SECRET_KEY with a locally generated secret and leave research study completion placeholders in place unless separately configured for an approved new study.
 
-## Folder Layout
+- The expert workflow uses PERPLEXITY_API_KEY, with optional PERPLEXITY_MODEL and PERPLEXITY_API_URL.
+- The caregiver workflow uses VLLM_API_BASE, VLLM_API_KEY as applicable, EMBED_MODEL_PATH, EMBED_DEVICE and INDEX_PERSIST_DIR. Use a privately approved index and a locally approved model endpoint.
+- From the corresponding app directory, an authorized local operator can start an isolated instance with python -m uvicorn main:app. The applications write SQLite and logs in their working directories. Use a newly prepared directory and never start a demonstration against the historical archive.
+- Read validation/README.md for reports and code execution instructions. No application services were started during package validation.
 
-- `patients_caregivers/`: The patient/caregiver web app and RAG pipeline. This folder contains the local answer-generation flow, the index-building script, and the scripts used to persist the shared document index.
-- `experts/`: The expert-study web app and Perplexity-based answer flow. This folder contains the study interface used for expert review and source rating.
-
-Each folder includes the core app files needed to run the study interface:
-
-- `main.py`, `database.py`, `ai4hope.yaml`, `.env.example`, `templates/`, and `static/`
-
-Files specific to `patients_caregivers/`:
-
-- `rag.py`
-- `build_index_pipeline.sh`, `index_save_to_disk.py`
-
-Files specific to `experts/`:
-
-- `perplexity_api.py`
-
-## What This Release Contains
-
-- The code for both study-facing web applications.
-- The documents and scripts needed to reproduce the patient/caregiver index build.
-- The expert workflow code for Perplexity-based answering and source collection.
-- The configuration files, templates, and static assets required to run the apps.
-
-## Why Two Folders
-
-The expert and patient/caregiver studies are related but not identical:
-
-- They use similar infrastructure.
-- They have different interface/flow details.
-- They differ in response-generation behavior and evaluation protocol.
-
-Keeping separate folders preserves protocol fidelity for publication and review, and makes it easier to explain exactly which code produced which study results.
-
-## Common Dependencies and Attribution
-
-- Embedding model: [BAAI/bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5)
-- Crawl preprocessing: Open Web Search EU pipeline image `opencode.it4i.eu:5050/openwebsearcheu-public/preprocessing-pipeline`
-- LlamaIndex stack for retrieval and indexing
-- Local or hosted model endpoints configured through environment variables
-
-## Related Repos
-
-- [Zenodo](https://doi.org/10.5281/zenodo.22932470)
-- [HuggingFace](https://huggingface.co/datasets/HUMADEX/dementia_education_chatbot_sources)
-
-## Using the Repository
-
-If you want to run the patient/caregiver study app, start from `patients_caregivers/`. If you want to run the expert study app, start from `experts/`. The two folders are intentionally similar in structure, but they should be treated as separate study implementations.
+See reproducibility/ for workflows and settings, and file_change_plan.csv for staging and exclusion decisions. [Study application repository](https://github.com/HUMADEX/ai4hope-djc-app)
 
 ## Funding
 
@@ -68,3 +24,7 @@ This work was funded by UK Research and Innovation (UKRI) under the UK governmen
 - izidor.mlakar@um.si
 - rigon.sallauka@um.si
 
+
+## Dataset citation
+
+ Zenodo version [DOI](https://doi.org/10.5281/zenodo.24981151). The Hugging Face companion is proposed as metadata-only. [Hugging Face dataset repository](https://huggingface.co/datasets/HUMADEX/dementia_education_chatbot_sources)

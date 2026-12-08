@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # --- STEP 1: Configure LLM via vLLM ---
-VLLM_API_BASE = os.getenv("VLLM_API_BASE", "http://127.0.0.1:8001/v1")
+VLLM_API_BASE = os.getenv("VLLM_API_BASE", "http://localhost:8001/v1")
 VLLM_API_KEY = os.getenv("VLLM_API_KEY", "change-me")
 EMBED_MODEL_PATH = os.getenv(
     "EMBED_MODEL_PATH",
@@ -202,7 +202,7 @@ Question: {question}"""
     
     query_engine = index_local.as_query_engine(
         llm=llm,
-        similarity_top_k=15,  # Increased to ensure 5+ unique sources after deduplication
+        similarity_top_k=5,  # Retrieval depth used in the caregiver study
         filters=MetadataFilters(filters=filters_list),
         response_mode="compact"  # Avoid multiple refining calls for faster responses
     )

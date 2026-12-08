@@ -1,4 +1,7 @@
+"""Reconstruction entry point for approved inputs and a fresh output directory."""
+import argparse
 import os
+from pathlib import Path
 import pandas as pd
 from llama_index.core import StorageContext, VectorStoreIndex, Document, Settings
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -7,13 +10,18 @@ import fitz  # PyMuPDF
 from tqdm import tqdm
 
 # --- STEP 1: Configure local embedding model (BGE) ---
-EMBED_MODEL_PATH = os.getenv(
-    "EMBED_MODEL_PATH",
-    "./embed_model/models--BAAI--bge-base-en-v1.5/snapshots/<snapshot-id>",
-)
-EMBED_DEVICE = os.getenv("EMBED_DEVICE", "cpu")
-INDEX_PERSIST_DIR = os.getenv("INDEX_PERSIST_DIR", "./index")
-EDUCATION_BASE = os.getenv("EDUCATION_MATERIAL_BASE", "./education-material/djc-education-material")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--education-base", required=True, type=Path)
+parser.add_argument("--embed-model-path", required=True, type=Path)
+parser.add_argument("--index-output", required=True, type=Path)
+parser.add_argument("--global-parquet", type=Path)
+args = parser.parse_args()
+EDUCATION_BASE = args.education_base.resolve()
+INDEX_PERSIST_DIR = args.index_output.resolve()
+EMBED_MODEL_PATH = args.embed_model_path.resolve()
+EMBED_DEVICE = "cpu"
+if INDEX_PERSIST_DIR.exists():
+    parser.error("Choose an index output directory that does not exist.")
 
 Settings.embed_model = HuggingFaceEmbedding(
     model_name=EMBED_MODEL_PATH,
@@ -137,8 +145,8 @@ for pilot_site in SITE_LANGUAGE_MAP.keys():
 
 # ---- STEP 3: OPTIONAL - Load global web documents from data/metadata_fixed.parquet ----
 # (This is for web documents not associated with any specific pilot site)
-global_parquet_path = "data/metadata_fixed.parquet"
-if os.path.exists(global_parquet_path):
+global_parquet_path = args.global_parquet
+if global_parquet_path is not None and global_parquet_path.is_file():
     print("\n=== Loading global web documents from data/metadata_fixed.parquet ===")
     df = pd.read_parquet(global_parquet_path)
     df = df[
@@ -166,16 +174,12 @@ if os.path.exists(global_parquet_path):
 else:
     print(f"⚠ {global_parquet_path} not found, skipping global web documents...")
 
-# --- STEP 4: Clean old index and build fresh ---
-import shutil
-if os.path.exists(INDEX_PERSIST_DIR):
-    print(f"\n⚠ Removing old index from {INDEX_PERSIST_DIR} to build fresh...")
-    shutil.rmtree(INDEX_PERSIST_DIR)
-
+# --- STEP 4: Build from approved inputs ---
 print(f"\n=== Building unified index with {len(all_documents)} documents ===")
 index = VectorStoreIndex.from_documents(all_documents)
 
 # --- STEP 5: Save to disk ---
 print(f"Saving index to {INDEX_PERSIST_DIR} ...")
-index.storage_context.persist(persist_dir=INDEX_PERSIST_DIR)
+INDEX_PERSIST_DIR.mkdir(parents=False, exist_ok=False)
+index.storage_context.persist(persist_dir=str(INDEX_PERSIST_DIR))
 print("✓ Done! Index saved with language and pilot_site metadata.")

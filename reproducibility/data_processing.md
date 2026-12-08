@@ -1,0 +1,7 @@
+# Data processing and correction
+
+Approved Prolific records were joined to participant and interaction exports by the original participant key. The postprocessing notebook flattened evaluation and participant fields into phase-specific analytical masters. The normalization notebook created participant, expert text, source rating and SUS tables and derived registration, interaction and SUS events from source timestamps. Zenodo's later export replaced platform identifiers, removed timestamp fields and caregiver text, and reorganized answer evaluations by phase.
+
+The correction verifies the eleven-record caregiver against the immutable SQLite input, master CSV, workbook and current public interaction identifiers and ratings. The lowest numeric database key is canonical within the otherwise identical pair. Remove one response-rating row and its derived interaction event, update that participant's counter from 11 to 10 and update repeated counter values in the private master, retaining the source rows in the historical archive. The corrected Zenodo tables retain stored zero ratings as evidence. Statistical exports exclude them from 1–5 denominators. Binary flags use yes and no, equivalent to one and zero.
+
+Four unaffected study CSVs are byte-identical copies. The new codebook covers every column in the seven study tables and source-curation manifest. See validation/ for historical and corrected aggregate checks and before/after inputs.
