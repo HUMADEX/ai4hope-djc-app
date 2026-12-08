@@ -50,7 +50,7 @@ Keeping separate folders preserves protocol fidelity for publication and review,
 
 ## Related Repos
 
-- [Zenodo](https://doi.org/10.5281/zenodo.19676175)
+- [Zenodo](https://doi.org/10.5281/zenodo.22932470)
 - [HuggingFace](https://huggingface.co/datasets/HUMADEX/dementia_education_chatbot_sources)
 
 ## Using the Repository
